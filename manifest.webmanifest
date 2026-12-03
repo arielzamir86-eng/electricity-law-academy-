@@ -1,0 +1,20 @@
+{
+  "name": "האקדמיה לחוק החשמל",
+  "short_name": "חוק החשמל",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6f9",
+  "theme_color": "#10243a",
+  "description": "סביבת לימוד אישית לחוק החשמל ולתקנות החשמל בישראל",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

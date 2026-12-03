@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10243a">
+<meta name="description" content="סביבת לימוד אישית לחוק החשמל ולתקנות החשמל בישראל, עם מקורות רשמיים ומעקב התקדמות.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>האקדמיה לחוק החשמל</title>
+<style>
+:root{--navy:#10243a;--blue:#1769aa;--bg:#f3f6f9;--card:#fff;--text:#172536;--muted:#607184;--line:#dce4ec;--green:#147d55;--amber:#9a5b00;--shadow:0 8px 24px #10243a12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,"Noto Sans Hebrew",sans-serif;line-height:1.55}
+header{background:linear-gradient(135deg,#10243a,#1d4567);color:white;padding:22px max(18px,calc((100vw - 980px)/2));padding-bottom:26px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:14px;background:#ffffff1b;display:grid;place-items:center;font-size:25px}
+h1{font-size:22px;margin:0}header p{color:#d5e3ef;margin:5px 0 0;font-size:13px}
+button{font:inherit;cursor:pointer;border:0;border-radius:11px;padding:11px 15px;font-weight:700}
+.install{background:#fff;color:var(--navy);white-space:nowrap}.primary{background:var(--blue);color:#fff}.secondary{background:#eaf1f7;color:var(--navy)}.quiet{background:transparent;color:var(--blue);padding:6px}
+main{max-width:980px;margin:20px auto;padding:0 15px 50px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:-3px}
+.stat,.panel,.lesson{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.stat strong{display:block;font-size:23px;color:var(--navy)}.stat span{font-size:12px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:290px 1fr;gap:15px;margin-top:15px}
+.panel h2,.lesson h2{font-size:17px;margin:0 0 12px}.chapter{display:flex;align-items:flex-start;gap:10px;padding:11px 9px;border-radius:11px;border:1px solid transparent;cursor:pointer;margin:3px 0}
+.chapter.active{background:#eaf3fb;border-color:#c8def0}.num{font-size:12px;font-weight:800;color:var(--blue);background:#e6f0f8;border-radius:8px;padding:4px 7px}.chapter b{display:block;font-size:13px}.chapter small{color:var(--muted);font-size:11px}
+.content-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.tag{font-size:11px;color:var(--green);background:#e7f5ef;padding:5px 9px;border-radius:20px;font-weight:700}
+.callout{background:#fff8e8;border:1px solid #f0dfb9;padding:12px;border-radius:12px;color:#63440d;font-size:13px;margin:14px 0}
+.source{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}.source a{color:var(--blue);font-weight:700;text-decoration:none}.source p{font-size:12px;color:var(--muted);margin:4px 0 0}
+.question{border-top:1px solid var(--line);padding-top:15px;margin-top:18px}.option{display:flex;gap:9px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:10px;margin:7px 0;cursor:pointer}.option input{margin-top:5px;accent-color:var(--blue)}.feedback{padding:12px;border-radius:10px;margin-top:10px;font-size:13px}.good{background:#e8f6ef;color:#145b3d}.bad{background:#fff1e9;color:#874019}
+.progress{height:8px;background:#e8edf2;border-radius:20px;overflow:hidden;margin:8px 0 14px}.progress>i{display:block;height:100%;background:var(--green);width:0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.muted{color:var(--muted);font-size:12px}.hidden{display:none}
+footer{max-width:980px;margin:0 auto;padding:0 15px 30px;color:var(--muted);font-size:11px}
+@media(max-width:720px){.layout{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:12px}.stat strong{font-size:19px}.top{align-items:flex-start}h1{font-size:18px}.install{font-size:12px;padding:9px}.panel{order:2}.content-head{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="brand"><div class="logo">⚡</div><div><h1>האקדמיה לחוק החשמל</h1><p>סביבת לימוד אישית למהנדסי חשמל · ישראל</p></div></div>
+  <button id="installBtn" class="install" hidden>התקנה במסך הבית</button>
+ </div>
+</header>
+<main>
+ <section class="stats">
+  <div class="stat"><strong id="doneCount">0 / 12</strong><span>פרקים שהושלמו</span></div>
+  <div class="stat"><strong id="quizCount">0</strong><span>מבחנים שהושלמו</span></div>
+  <div class="stat"><strong id="bestScore">—</strong><span>ציון אחרון</span></div>
+ </section>
+ <div class="layout">
+  <aside class="panel">
+   <h2>תוכנית הלימוד</h2>
+   <div class="progress"><i id="progressBar"></i></div>
+   <div id="chapterList"></div>
+   <p class="muted">ההתקדמות נשמרת במכשיר זה בדפדפן.</p>
+  </aside>
+  <section class="lesson" id="lesson"></section>
+ </div>
+</main>
+<footer>
+הכלי הוא סביבת לימוד ואינו תחליף לעיון בנוסח המחייב של הדין, ברשומות, בתקנים החלים או לייעוץ משפטי/הנדסי. אין לבצע עבודת חשמל על סמך שאלון זה בלבד.
+</footer>
+<script>
+const chapters=[
+{title:"חוק החשמל – המסגרת המשפטית",sub:"מטרות, הגדרות, סמכויות ומבנה החוק",status:"פתיחה"},
+{title:"רישיונות וסמכויות",sub:"סוגי רישיונות, היקף סמכות ותנאים",status:"ממתין לבניית יחידה מבוססת מקור"},
+{title:"הארקות ואמצעי הגנה",sub:"שיטות הגנה מפני חישמול במתח נמוך",status:"ממתין לבניית יחידה מבוססת מקור"},
+{title:"הארקות יסוד",sub:"תכנון, ביצוע, רציפות ובדיקות",status:"ממתין לבניית יחידה מבוססת מקור"},
+{title:"מתקני חשמל במתח נמוך",sub:"תכנון והתקנה לפי התקנות הרלוונטיות",status:"ממתין לבניית יחידה מבוססת מקור"},
+{title:"מעגלים סופיים",sub:"מוליכים, הגנות, מפסקים ושקעים",status:"ממתין לבניית יחידה מבוססת מקור"},
+{title:"לוחות חשמל והגנות",sub:"התקנה, הגנה, בדיקה ותיעוד",status:"ממתין לבניית יחידה מבוססת מקור"},
+{title:"גנרטורים ומקורות חלופיים",sub:"התקנה, מיתוג והגנות",status:"ממתין לבניית יחידה מבוססת מקור"},
+{title:"מתקנים ואתרים מיוחדים",sub:"דרישות ייחודיות לפי סוג המתקן",status:"ממתין לבניית יחידה מבוססת מקור"},
+{title:"מתח גבוה ושנאים",sub:"הוראות רלוונטיות למתקני מתח גבוה",status:"ממתין לבניית יחידה מבוססת מקור"},
+{title:"בדיקות ואישורים",sub:"בדיקות מתקנים, בדיקות תקופתיות ותיעוד",status:"ממתין לבניית יחידה מבוססת מקור"},
+{title:"פירושים, אכיפה ומקרי בוחן",sub:"פירושים רשמיים ויישום במצבים הנדסיים",status:"ממתין לבניית יחידה מבוססת מקור"}
+];
+const sources=[
+{title:"מאגר מידע משפטי – רשות החשמל",url:"https://www.gov.il/he/collectors/legalinfo?officeId=c1d2ec1c-7f78-4d96-a739-1ed90f9e2b4b",desc:"מאגר ממשלתי הכולל את חוק החשמל, תקנות חשמל ומאגר פירושים ותשובות. בדף המאגר מופיע עדכון מ-23.12.2025 לפרסומים המוצגים."},
+{title:"חוק החשמל, תשי״ד–1954 – נוסח סרוק בפרסום הכנסת",url:"https://fs.knesset.gov.il/2/law/2_lsr_208393.PDF#page=1",desc:"עותק של החוק כפי שפורסם במקור. אינו מוצג כאן כנוסח משולב ועדכני; יש לבדוק תיקונים מול המאגר הרשמי והרשומות."},
+{title:"תהליך מתן פירושים והבהרות – מינהל החשמל",url:"https://www.gov.il/BlobFolder/legalinfo/peirushhokhasmalminhal/he/Files_Minhal_Hashmal_peirushim_dec_2020.pdf",desc:"מסמך רשמי המתאר את תהליך הטיפול בפניות פרשניות ופרסום תשובות מינהל החשמל."},
+{title:"איתור פרסומים ברשומות בנושא תקנים רשמיים",url:"https://www.gov.il/he/service/search-publications-in-records",desc:"שירות ממשלתי לאיתור פרסומים רשמיים ברשומות בנושא תקנים רשמיים."}
+];
+let selected=0, deferredPrompt=null;
+let state=JSON.parse(localStorage.getItem("electricityAcademyState")||'{"completed":[],"quizzes":0,"lastScore":null}');
+function save(){localStorage.setItem("electricityAcademyState",JSON.stringify(state));renderStats();renderList();}
+function renderStats(){
+ document.getElementById("doneCount").textContent=`${state.completed.length} / 12`;
+ document.getElementById("quizCount").textContent=state.quizzes;
+ document.getElementById("bestScore").textContent=state.lastScore===null?"—":state.lastScore+"%";
+ document.getElementById("progressBar").style.width=(state.completed.length/12*100)+"%";
+}
+function renderList(){
+ document.getElementById("chapterList").innerHTML=chapters.map((c,i)=>`<div class="chapter ${i===selected?'active':''}" data-i="${i}"><span class="num">${String(i+1).padStart(2,'0')}</span><span><b>${c.title}</b><small>${state.completed.includes(i)?'✓ הושלם':c.status}</small></span></div>`).join("");
+ document.querySelectorAll(".chapter").forEach(el=>el.addEventListener("click",()=>{selected=+el.dataset.i;renderList();renderLesson();}));
+}
+function renderLesson(){
+ const root=document.getElementById("lesson");
+ if(selected!==0){
+ root.innerHTML=`<div class="content-head"><div><span class="tag">פרק ${selected+1} · בתכנון</span><h2>${chapters[selected].title}</h2></div></div><p>${chapters[selected].sub}</p><div class="callout">היחידה הזו עדיין לא נפתחה. היא תתווסף רק לאחר אימות הנוסח והאסמכתאות מול מקור רשמי. לא נציג תוכן לא מאומת כאילו הוא הוראת דין.</div><h2>המקורות הרשמיים של הקורס</h2>${sources.map(s=>`<div class="source"><a href="${s.url}" target="_blank" rel="noopener">${s.title} ↗</a><p>${s.desc}</p></div>`).join("")}`;
+ return;
+ }
+ root.innerHTML=`
+ <div class="content-head"><div><span class="tag">פרק 1 · יחידת היכרות</span><h2>${chapters[0].title}</h2></div><span class="muted">רמת מהנדס</span></div>
+ <p>נתחיל בהיכרות עם המקורות המחייבים ועם מבנה ההסדרה. בכל שיעור נפריד בין לשון החוק, תקנות שהותקנו מכוחו, פרשנות רשמית ותקנים.</p>
+ <div class="callout"><b>הערת מקור חשובה:</b> הקישור לחוק באתר הכנסת הוא עותק של הפרסום המקורי, ולא בהכרח נוסח משולב ועדכני. לצורך לימוד מחייב יש לפתוח את מאגר המידע המשפטי של רשות החשמל ולוודא תיקונים ופרסומים ברשומות. במקרה של סתירה, נוסח הדין שפורסם ברשומות הוא הקובע.</div>
+ <h2>מפת מקורות</h2>
+ ${sources.map(s=>`<div class="source"><a href="${s.url}" target="_blank" rel="noopener">${s.title} ↗</a><p>${s.desc}</p></div>`).join("")}
+ <div class="question"><h2>תרגול פתיחה</h2>
+ <p><b>לפי הגדרת ״עבודת חשמל״ המופיעה בפרסום המקורי של חוק החשמל, איזו פעולה נכללת במפורש בהגדרה?</b></p>
+ <label class="option"><input type="radio" name="q" value="a"> התקנה, בדיקה, שינוי, תיקון או פירוק של מתקן חשמלי, לרבות השגחה ועריכת תוכניות טכניות לביצועו.</label>
+ <label class="option"><input type="radio" name="q" value="b"> רק התקנה פיזית של ציוד חשמלי כשהמתקן מנותק.</label>
+ <label class="option"><input type="radio" name="q" value="c"> רק תכנון מערכות מתח גבוה.</label>
+ <label class="option"><input type="radio" name="q" value="d"> רק עבודות שמבוצעות בפועל בידי בעל רישיון חשמלאי.</label>
+ <button class="primary" id="checkAnswer">בדוק תשובה</button><div id="feedback"></div>
+ </div>
+ <div class="actions"><button class="secondary" id="markDone">סמן יחידה כהושלמה</button><button class="quiet" id="resetProgress">איפוס התקדמות</button></div>`;
+ document.getElementById("checkAnswer").onclick=()=>{
+  const v=document.querySelector('input[name="q"]:checked');const f=document.getElementById("feedback");
+  if(!v){f.innerHTML='<div class="feedback bad">בחר תשובה לפני הבדיקה.</div>';return;}
+  const ok=v.value==="a";state.quizzes++;state.lastScore=ok?100:0;save();
+  f.innerHTML=`<div class="feedback ${ok?'good':'bad'}"><b>${ok?'נכון.':'לא נכון.'}</b> התשובה התואמת לפרסום המקורי היא א׳. ההגדרה כוללת גם השגחה על ביצוע העבודה ועריכת תוכניות טכניות. שים לב: לפני הסתמכות משפטית יש להשוות לנוסח המשולב והעדכני במאגר הרשמי.</div>`;
+ };
+ document.getElementById("markDone").onclick=()=>{if(!state.completed.includes(0))state.completed.push(0);save();renderLesson();};
+ document.getElementById("resetProgress").onclick=()=>{if(confirm("לאפס את התקדמות הלימוד במכשיר זה?")){state={completed:[],quizzes:0,lastScore:null};save();renderLesson();}};
+}
+renderStats();renderList();renderLesson();
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;document.getElementById("installBtn").hidden=false;});
+document.getElementById("installBtn").addEventListener("click",async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;document.getElementById("installBtn").hidden=true;});
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
