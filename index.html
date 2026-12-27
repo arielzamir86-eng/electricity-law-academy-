@@ -19,7 +19,7 @@ button{font:inherit;cursor:pointer;border:0;border-radius:11px;padding:11px 15px
 main{max-width:980px;margin:20px auto;padding:0 15px 50px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:-3px}
 .stat,.panel,.lesson{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
 .stat strong{display:block;font-size:23px;color:var(--navy)}.stat span{font-size:12px;color:var(--muted)}
-.layout{display:grid;grid-template-columns:290px 1fr;gap:15px;margin-top:15px}
+.layout{display:block;margin-top:15px}#chapterList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.chapter{align-items:center;gap:12px;padding:15px 13px;border:1px solid var(--line);background:#fff;border-radius:13px;box-shadow:0 3px 10px #10243a08;min-height:66px}.chapter.active{background:#eaf3fb;border-color:#c8def0}.chapter b{font-size:14px}.chapter small{display:block;margin-top:3px}.lesson{display:none}.lesson.open{display:block}.back-row{margin-bottom:14px}.back-row button{background:#eaf1f7;color:var(--navy)}
 .panel h2,.lesson h2{font-size:17px;margin:0 0 12px}.chapter{display:flex;align-items:flex-start;gap:10px;padding:11px 9px;border-radius:11px;border:1px solid transparent;cursor:pointer;margin:3px 0}
 .chapter.active{background:#eaf3fb;border-color:#c8def0}.num{font-size:12px;font-weight:800;color:var(--blue);background:#e6f0f8;border-radius:8px;padding:4px 7px}.chapter b{display:block;font-size:13px}.chapter small{color:var(--muted);font-size:11px}
 .content-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.tag{font-size:11px;color:var(--green);background:#e7f5ef;padding:5px 9px;border-radius:20px;font-weight:700}
@@ -29,7 +29,7 @@ main{max-width:980px;margin:20px auto;padding:0 15px 50px}.stats{display:grid;gr
 .progress{height:8px;background:#e8edf2;border-radius:20px;overflow:hidden;margin:8px 0 14px}.progress>i{display:block;height:100%;background:var(--green);width:0}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.muted{color:var(--muted);font-size:12px}.hidden{display:none}
 footer{max-width:980px;margin:0 auto;padding:0 15px 30px;color:var(--muted);font-size:11px}
-@media(max-width:720px){.layout{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:12px}.stat strong{font-size:19px}.top{align-items:flex-start}h1{font-size:18px}.install{font-size:12px;padding:9px}.panel{order:2}.content-head{align-items:flex-start}}
+@media(max-width:720px){#chapterList{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:12px}.stat strong{font-size:19px}.top{align-items:flex-start}h1{font-size:18px}.install{font-size:12px;padding:9px}.content-head{align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -122,8 +122,14 @@ function renderList(){
  document.getElementById("chapterList").innerHTML=chapters.map((c,i)=>`<div class="chapter ${i===selected?'active':''}" data-i="${i}"><span class="num">${String(i+1).padStart(2,'0')}</span><span><b>${c.title}</b><small>${state.completed.includes(i)?'✓ הושלם':c.status}</small></span></div>`).join("");
  document.querySelectorAll(".chapter").forEach(el=>el.addEventListener("click",()=>{selected=+el.dataset.i;renderList();renderLesson();}));
 }
+function addBackButton(){
+ const root=document.getElementById("lesson");
+ root.insertAdjacentHTML("afterbegin",`<div class="back-row"><button type="button" id="backToChapters">← חזרה לרשימת הפרקים</button></div>`);
+ document.getElementById("backToChapters").onclick=()=>{root.classList.remove("open");document.querySelector("aside").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});};
+}
 function renderLesson(){
  const root=document.getElementById("lesson");
+ root.classList.add("open");document.querySelector("aside").classList.add("hidden");
  if(selected===2 || selected===3){
  const u=courseUnits[selected];
  root.innerHTML=`<div class="content-head"><div><span class="tag">${u.tag}</span><h2>${chapters[selected].title}</h2></div><span class="muted">רמת מהנדס</span></div>
@@ -136,6 +142,7 @@ function renderLesson(){
  <h2>מקורות רשמיים לעיון</h2>
  <div class="source"><a href="https://www.gov.il/he/collectors/legalinfo?officeId=c1d2ec1c-7f78-4d96-a739-1ed90f9e2b4b" target="_blank" rel="noopener">מאגר מידע משפטי – רשות החשמל ↗</a><p>יש לפתוח את התקנה הרלוונטית ולוודא נוסח עדכני ותיקונים.</p></div>
  <div class="source"><a href="https://www.gov.il/BlobFolder/legalinfo/peirushhokhasmalminhal/he/Files_Minhal_Hashmal_10.pvc_.pdf" target="_blank" rel="noopener">פירושים וחידודים – מינהל החשמל ↗</a><p>בפרסום הרשמי מצוטטות הגדרות תקנות הארקות יסוד, לרבות הגדרת הארקת יסוד ואלקטרודת הארקת יסוד.</p></div>`;
+ addBackButton();
  document.getElementById("checkAnswer").onclick=()=>{
  const v=document.querySelector('input[name="q"]:checked');const f=document.getElementById("feedback");
  if(!v){f.innerHTML='<div class="feedback bad">בחר תשובה לפני הבדיקה.</div>';return;}
@@ -147,6 +154,7 @@ function renderLesson(){
  }
  if(selected!==0){
  root.innerHTML=`<div class="content-head"><div><span class="tag">פרק ${selected+1} · בתכנון</span><h2>${chapters[selected].title}</h2></div></div><p>${chapters[selected].sub}</p><div class="callout">היחידה הזו עדיין לא נפתחה. היא תתווסף רק לאחר אימות הנוסח והאסמכתאות מול מקור רשמי. לא נציג תוכן לא מאומת כאילו הוא הוראת דין.</div><h2>המקורות הרשמיים של הקורס</h2>${sources.map(s=>`<div class="source"><a href="${s.url}" target="_blank" rel="noopener">${s.title} ↗</a><p>${s.desc}</p></div>`).join("")}`;
+ addBackButton();
  return;
  }
  root.innerHTML=`
@@ -164,6 +172,7 @@ function renderLesson(){
  <button class="primary" id="checkAnswer">בדוק תשובה</button><div id="feedback"></div>
  </div>
  <div class="actions"><button class="secondary" id="markDone">סמן יחידה כהושלמה</button><button class="quiet" id="resetProgress">איפוס התקדמות</button></div>`;
+ addBackButton();
  document.getElementById("checkAnswer").onclick=()=>{
   const v=document.querySelector('input[name="q"]:checked');const f=document.getElementById("feedback");
   if(!v){f.innerHTML='<div class="feedback bad">בחר תשובה לפני הבדיקה.</div>';return;}
@@ -173,7 +182,7 @@ function renderLesson(){
  document.getElementById("markDone").onclick=()=>{if(!state.completed.includes(0))state.completed.push(0);save();renderLesson();};
  document.getElementById("resetProgress").onclick=()=>{if(confirm("לאפס את התקדמות הלימוד במכשיר זה?")){state={completed:[],quizzes:0,lastScore:null};save();renderLesson();}};
 }
-renderStats();renderList();renderLesson();
+renderStats();renderList();
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;document.getElementById("installBtn").hidden=false;});
 document.getElementById("installBtn").addEventListener("click",async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;document.getElementById("installBtn").hidden=true;});
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
